@@ -1,0 +1,14 @@
+language: python
+python:
+  - "3.9"
+
+install:
+  - pip install -r requirements.txt
+  - pip install pytest numpy pandas scikit-learn
+
+script:
+  - pytest tests/
+  - python -m unittest discover -s tests
+
+after_success:
+  - echo "Build and test successful!"
